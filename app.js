@@ -216,14 +216,22 @@ document.addEventListener('DOMContentLoaded', () => {
       return ctx;
     }
 
+    const unlockEvents = ['pointermove', 'pointerdown', 'keydown', 'touchstart', 'scroll'];
     function unlock() {
       const c = getContext();
-      if (c && c.state === 'suspended') {
-        c.resume().catch(() => {});
+      if (!c) return;
+      if (c.state === 'suspended') {
+        c.resume().then(() => {
+          if (c.state === 'running') {
+            unlockEvents.forEach((ev) => window.removeEventListener(ev, unlock));
+          }
+        }).catch(() => {});
+      } else if (c.state === 'running') {
+        unlockEvents.forEach((ev) => window.removeEventListener(ev, unlock));
       }
     }
 
-    ['pointermove', 'pointerdown', 'keydown', 'touchstart', 'scroll'].forEach((ev) =>
+    unlockEvents.forEach((ev) =>
       window.addEventListener(ev, unlock, { passive: true })
     );
 

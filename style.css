@@ -213,7 +213,8 @@ a:focus-visible {
 a:focus-visible,
 .fold summary:focus-visible,
 .theme-toggle:focus-visible {
-  outline: none;
+  outline: 2px dashed var(--fg);
+  outline-offset: 4px;
 }
 
 .fold summary:focus-visible::after {
