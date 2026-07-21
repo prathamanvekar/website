@@ -1,5 +1,9 @@
 document.addEventListener('DOMContentLoaded', () => {
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isMobileOrTablet = window.innerWidth <= 1024 ||
+                           matchMedia('(hover: none)').matches ||
+                           'ontouchstart' in window ||
+                           navigator.maxTouchPoints > 0;
 
   // Wrap each character of <h1> in a span with --i CSS variable for wave animation
   const h1 = document.querySelector('h1');
@@ -270,12 +274,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const deepDrop = hover(() => tone({ f: 350 * j(), to: 520, dur: 0.06, gain: 0.4 }));     // fold titles: lower, rounder sibling of the link drop
     const microTick = hover(() => tone({ f: 1500 * j(), dur: 0.04, gain: 0.07 }));           // footnotes: near-subliminal glint
 
-    const isTouchDevice = matchMedia('(hover: none)').matches;
-    const triggerEvent = isTouchDevice ? 'pointerdown' : 'pointerenter';
+    const triggerEvent = isMobileOrTablet ? 'pointerdown' : 'pointerenter';
 
     document.querySelectorAll('a').forEach((el) => el.addEventListener(triggerEvent, droplet, { passive: true }));
     document.querySelectorAll('.fold summary').forEach((el) => el.addEventListener(triggerEvent, deepDrop, { passive: true }));
-    if (!isTouchDevice) {
+    if (!isMobileOrTablet) {
       document.querySelectorAll('.note-ref:not(a)').forEach((el) => el.addEventListener('pointerenter', microTick));
     }
 
@@ -306,7 +309,7 @@ document.addEventListener('DOMContentLoaded', () => {
   })();
 
   // Floating physics footnote tooltip (desktop hover devices only)
-  if (!matchMedia('(hover: none)').matches) {
+  if (!isMobileOrTablet) {
     const noteRefs = document.querySelectorAll('.note-ref');
     const tooltip = document.createElement('div');
     tooltip.className = 'footnote-tooltip';
