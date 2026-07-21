@@ -107,18 +107,17 @@
       </p>
 
       <section id="projects">
-        <h2>Projects</h2>
+        <h2>shit I’ve made that I still like</h2>
 
         <h3>Ergen</h3>
         <span class="subtitle">Go<span class="sep"></span>
           <a href="https://github.com/prathamanvekar/ergen" target="_blank" rel="noopener noreferrer">GitHub</a></span>
         <p>
-          A fast Go CLI that resolves enclosing functions via AST analysis to
-          generate context-aware error-handling. It handles
+          A Go CLI that reads enclosing functions and writes error handling
+          with context. It handles
           <span class="note-ref" data-note-text="Generates code dynamically from the abstract syntax tree.">custom type
             resolution and project configs</span>
-          dynamically, completing end-to-end in
-          <span class="mono">6.75ms</span>. Validated against a
+          dynamically, finishing in <span class="mono">6.75ms</span> on a
           <span class="note-ref"
             data-note-text="Tested against real Go standard library and Gin code (96% compiler pass rate).">50-function
             corpus</span>
@@ -132,14 +131,14 @@
               <a href="https://github.com/prathamanvekar/kernel-sandbox" target="_blank"
                 rel="noopener noreferrer">GitHub</a></span>
             <p>
-              A user-space sandboxing engine that locks down processes using
+              A C sandbox for keeping untrusted code in its lane, using
               <span class="note-ref"
                 data-note-text="Enforces restrictions at the kernel level via seccomp-BPF filters.">seccomp-BPF
-                filters</span>. Running in a secure fork/exec pipeline, it restricts file, network,
-              and process access, with
+              filters</span>. It restricts file, network, and process access,
+              with
               <span class="note-ref"
                 data-note-text="Audits and logs untrusted system calls dynamically to trace violations.">auditing</span>
-              to safely run untrusted code in CI/CD.
+              for running untrusted code in CI.
             </p>
           </div>
         </details>
@@ -151,21 +150,22 @@
               <a href="https://github.com/prathamanvekar/aegis" target="_blank"
                 rel="noopener noreferrer">GitHub</a></span>
             <p>
-              A security gateway for LLMs built as a
+              A local LLM gatekeeper built as a
               <span class="note-ref"
                 data-note-text="A custom FastAPI middleware that intercepts and sanitizes inputs before they hit the model.">PII
-                and prompt injection filter</span>. It uses regex and classifiers to protect RAG pipelines, backed by a
-              local
+              and prompt injection filter</span> for RAG pipelines, backed by a
               <span class="note-ref" data-note-text="Runs a local, 4-bit quantized version of Google Gemma 3.">quantized
                 Gemma 3</span>
-              instance running with LoRA adapters.
+              instance with LoRA adapters.
             </p>
           </div>
         </details>
+
+        <a class="see-more" href="projects.html">more projects <span class="arw">&rarr;</span></a>
       </section>
 
       <section id="oss">
-        <h2>Open Source</h2>
+        <h2>yearning for mitchell's vouch</h2>
         <div class="repo-group">
           <p class="pr-repo">tursodatabase/turso</p>
           <div class="pr">
@@ -193,39 +193,36 @@
       </section>
 
       <section id="work">
-        <h2>Work Experience</h2>
+        <h2>my doom, a job</h2>
         <details class="fold">
           <summary>Qriocity, Machine Learning Intern</summary>
           <div class="fold-body">
             <p>
-              Three months shipping machine learning that had to hold up in
-              production: a
+              Three months making ML hold up in production: a
               <span class="note-ref"
                 data-note-text="Written from scratch in PyTorch. Pretrained baselines were not accurate enough.">custom
                 U-Net</span>
-              that lifted brain-tumour segmentation from
-              <span class="mono">89 &rarr; 98%</span>, a
+              that took brain-tumour segmentation from <span class="mono">89 &rarr; 98%</span>, a
               <span class="note-ref"
                 data-note-text="Uses a GNN to calculate tumor boundary shapes in under two seconds.">HoVerNet + GNN
-                pipeline</span>
-              reading scans in under <span class="mono">2s</span>, and
+              pipeline</span> reading scans in under <span class="mono">2s</span>, plus
               <span class="note-ref"
                 data-note-text="Chose CNNs, GANs, and BiLSTMs depending on which model fit the target datasets best.">a
                 shelf of other models</span>
-              across imaging and time-series.
+              for imaging and time-series.
             </p>
           </div>
         </details>
       </section>
 
       <section id="achievements">
-        <h2>Achievements</h2>
+        <h2>failed larper</h2>
         <p>Top 150 of 80,000+ in Amazon ML Challenge 2025.</p>
         <p>Perfect 6/6 in FamPay CTF 2026.</p>
       </section>
 
       <section id="toolbox">
-        <h2>Toolbox</h2>
+        <h2>on the daily</h2>
         <p class="toolbox">
           I think in Go, C, and Python, write JavaScript when I have to, serve
           with FastAPI and Node.js, store in PostgreSQL and
@@ -236,7 +233,7 @@
       </section>
 
       <section id="contact">
-        <h2>External Links</h2>
+        <h2>elsewhere</h2>
         <p class="links-row">
           <a href="https://github.com/prathamanvekar" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://linkedin.com/in/prathamanvekar" target="_blank" rel="noopener noreferrer">LinkedIn</a>

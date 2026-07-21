@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects · Prathamesh Anvekar</title>
+  <meta name="description"
+    content="Projects by Prathamesh Anvekar - systems and CLIs in Go and C, AI/ML with Python, and web apps. Kernel sandbox, secure LLM proxy, RSS aggregator, and more." />
+  <meta name="author" content="Prathamesh Anvekar" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://prathamanvekar.pages.dev/projects.html" />
+  <meta property="og:title" content="Projects · Prathamesh Anvekar" />
+  <meta property="og:description"
+    content="Systems and CLIs in Go and C, AI/ML with Python, and web apps." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://prathamanvekar.pages.dev/projects.html" />
+  <meta property="og:site_name" content="Prathamesh Anvekar" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://prathamanvekar.pages.dev/himmel_hd.png" />
+  <meta property="og:image:width" content="1920" />
+  <meta property="og:image:height" content="1080" />
+  <meta property="og:image:type" content="image/png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Projects · Prathamesh Anvekar" />
+  <meta name="twitter:description" content="Systems and CLIs in Go and C, AI/ML with Python, and web apps." />
+  <meta name="twitter:creator" content="@prathamiscool" />
+  <meta name="twitter:image" content="https://prathamanvekar.pages.dev/himmel_hd.png" />
+  <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#121212" />
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cstyle%3Epath%7Bstroke:%23000%7D@media(prefers-color-scheme:dark)%7Bpath%7Bstroke:%23fff%7D%7D%3C/style%3E%3Cpath d='M1 8 Q3 5 5 8 T9 8 T13 8 T17 8' fill='none' stroke-width='1.5'/%3E%3C/svg%3E" />
+</head>
+
+<body>
+  <script>
+    // Apply saved theme before paint to avoid a flash of the wrong theme
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (!t && matchMedia("(prefers-color-scheme: light)").matches)
+        t = "light";
+      if (t) document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <button class="theme-toggle" aria-label="Toggle light/dark theme" data-cuelume-toggle="droplet">
+    <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+      <path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    </svg>
+  </button>
+  <a class="page-back" href="index.html" aria-label="Back to home"><span class="arw">&larr;</span>home</a>
+  <div class="container">
+    <header>
+      <h1>Projects</h1>
+    </header>
+
+    <main>
+      <p class="intro-prose">
+        The rest of the stuff I made, <span class="note-ref" data-note-text="sike, claude's plan, nah im jk">allegedly</span>. The home-page picks are up top.
+      </p>
+
+      <section>
+        <h2>Featured</h2>
+
+        <div class="proj">
+          <h3>Ergen</h3>
+          <span class="subtitle">Go<span class="sep"></span>
+            <a href="https://github.com/prathamanvekar/ergen" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+          <p>
+            A Go CLI that reads enclosing functions and writes error handling
+            with context, in <span class="mono">6.75ms</span>.
+          </p>
+        </div>
+
+        <div class="proj">
+          <h3>Kernel Sandbox Engine</h3>
+          <span class="subtitle">C<span class="sep"></span>seccomp-BPF<span class="sep"></span>
+            <a href="https://github.com/prathamanvekar/kernel-sandbox" target="_blank"
+              rel="noopener noreferrer">GitHub</a></span>
+          <p>
+            A C sandbox that keeps untrusted code in its lane with seccomp-BPF.
+          </p>
+        </div>
+
+        <div class="proj">
+          <h3>Aegis</h3>
+          <span class="subtitle">FastAPI<span class="sep"></span>Python<span class="sep"></span>Gemma 3<span
+              class="sep"></span>
+            <a href="https://github.com/prathamanvekar/aegis" target="_blank"
+              rel="noopener noreferrer">GitHub</a></span>
+          <p>
+            A local RAG gatekeeper that strips PII and catches prompt injection.
+          </p>
+        </div>
+
+        <div class="proj">
+          <h3>Video Platform</h3>
+          <span class="subtitle">Next.js<span class="sep"></span>MongoDB<span class="sep"></span>ImageKit<span
+              class="sep"></span>
+            <a href="https://github.com/prathamanvekar/video-app" target="_blank"
+              rel="noopener noreferrer">GitHub</a></span>
+          <p>
+            A video host with auth and background uploads the moment you pick a file.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Systems &amp; Tools</h2>
+
+        <div class="proj">
+          <h3>Gator</h3>
+          <span class="subtitle">Go<span class="sep"></span>PostgreSQL<span class="sep"></span>sqlc<span
+              class="sep"></span>
+            <a href="https://github.com/prathamanvekar/gator" target="_blank"
+              rel="noopener noreferrer">GitHub</a></span>
+          <p>
+            A concurrent RSS CLI with type-safe Postgres queries.
+          </p>
+        </div>
+
+        <div class="proj">
+          <h3>Jobs Alert CLI</h3>
+          <span class="subtitle">Go<span class="sep"></span>
+            <a href="https://github.com/prathamanvekar/jobs-alert-cli" target="_blank"
+              rel="noopener noreferrer">GitHub</a></span>
+          <p>
+            A terminal app that watches job postings and pings you about new ones.
+          </p>
+        </div>
+
+        <div class="proj">
+          <h3>Static Site Generator</h3>
+          <span class="subtitle">Python<span class="sep"></span>Markdown<span class="sep"></span>
+            <a href="https://github.com/prathamanvekar/static-site-gen" target="_blank"
+              rel="noopener noreferrer">GitHub</a></span>
+          <p>
+            A markdown-to-HTML engine for making static sites.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>AI / ML</h2>
+
+        <div class="proj">
+          <h3>Agri-Insurance dApp</h3>
+          <span class="subtitle">Solidity<span class="sep"></span>Python<span class="sep"></span>scikit-learn<span
+              class="sep"></span>
+            <a href="https://github.com/prathamanvekar/agri-insurance-dapp-blockchain" target="_blank"
+              rel="noopener noreferrer">GitHub</a></span>
+          <p>
+            Crop insurance on-chain that prices weather risk and settles claims.
+          </p>
+        </div>
+
+        <div class="proj">
+          <h3>Cyberbullying Filter</h3>
+          <span class="subtitle">Python<span class="sep"></span>Flask<span class="sep"></span>SQLite<span
+              class="sep"></span>
+            <a href="https://github.com/prathamanvekar/cyberbul-realtime-ai" target="_blank"
+              rel="noopener noreferrer">GitHub</a></span>
+          <p>
+            A live chat app that catches toxic messages as they're sent.
+          </p>
+        </div>
+
+        <div class="proj">
+          <h3>Threat Detection IDS</h3>
+          <span class="subtitle">Python<span class="sep"></span>scikit-learn<span class="sep"></span>
+            <a href="https://github.com/prathamanvekar/cyber-threat-intelligence-detection-system-ids" target="_blank"
+              rel="noopener noreferrer">GitHub</a></span>
+          <p>
+            An intrusion detector that flags weird network traffic.
+          </p>
+        </div>
+
+        <div class="proj">
+          <h3>Medical Vision Bot</h3>
+          <span class="subtitle">Python<span class="sep"></span>Gradio<span class="sep"></span>ElevenLabs<span
+              class="sep"></span>
+            <a href="https://github.com/prathamanvekar/ai-medical-vision-bot" target="_blank"
+              rel="noopener noreferrer">GitHub</a></span>
+          <p>
+            A medical chatbot that reads scans and answers spoken questions.
+          </p>
+        </div>
+
+        <div class="proj">
+          <h3>Facial Recognition</h3>
+          <span class="subtitle">Python<span class="sep"></span>OpenCV<span class="sep"></span>
+            <a href="https://github.com/prathamanvekar/image-personalizer" target="_blank"
+              rel="noopener noreferrer">GitHub</a></span>
+          <p>
+            A webcam face-recognition system with its own dataset and training flow.
+          </p>
+        </div>
+      </section>
+
+      <a class="see-more back" href="index.html"><span class="arw">&larr;</span> back home</a>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-wave" aria-hidden="true"></div>
+      <p>&copy; 2026 Prathamesh Anvekar<span id="greet"></span></p>
+      <p class="colophon">what would himmel do?</p>
+    </footer>
+  </div>
+  <!-- cuelume (vendored, MIT): plays the cue on the theme toggle -->
+  <script src="cuelume.js"></script>
+  <script>
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) window.cuelume.bind();
+  </script>
+  <script src="app.js"></script>
+</body>
+
+</html>
