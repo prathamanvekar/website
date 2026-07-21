@@ -219,6 +219,9 @@ a:focus-visible,
 
 .fold summary:focus-visible::after {
   opacity: 1;
+}
+
+.fold:not([open]) summary:focus-visible::after {
   animation: squiggle 0.4s linear infinite;
 }
 
