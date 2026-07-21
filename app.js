@@ -212,7 +212,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!ctx) {
         ctx = new AC();
         master = ctx.createGain();
-        master.gain.value = 0.12;
+        master.gain.value = 0.24;
         master.connect(ctx.destination);
       }
       return ctx;
