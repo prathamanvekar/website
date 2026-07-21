@@ -197,7 +197,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // Audio (no files, no libs): instant, low-latency, consistent. The context
   // resumes on the first real gesture (autoplay policy). Off on touch/reduced-motion.
   (function initSounds() {
-  (function initSounds() {
     if (reduceMotion) return;
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
