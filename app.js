@@ -23,10 +23,11 @@ document.addEventListener('DOMContentLoaded', () => {
     themeMeta.setAttribute('content', light ? '#faf8f4' : '#121212');
   };
   syncThemeColor();
+  let isThemeTransitioning = false;
   toggle.addEventListener('click', () => {
-    const root = document.documentElement;
-    if (root.dataset.themeVt === 'active') return;
+    if (isThemeTransitioning) return;
 
+    const root = document.documentElement;
     const applyTheme = () => {
       const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       root.setAttribute('data-theme', next);
@@ -40,6 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    isThemeTransitioning = true;
     const viewportWidth = window.innerWidth;
     const viewportHeight = window.innerHeight;
     const { top, left, width, height } = toggle.getBoundingClientRect();
@@ -72,34 +74,40 @@ document.addEventListener('DOMContentLoaded', () => {
       root.style.removeProperty('--theme-vt-duration');
       root.style.removeProperty('--theme-vt-clip-from');
       root.classList.remove('theme-snap');
+      setTimeout(() => {
+        isThemeTransitioning = false;
+      }, 50);
     };
 
-    const transition = document.startViewTransition(() => {
+    try {
+      const transition = document.startViewTransition(() => {
+        applyTheme();
+      });
+
+      if (transition?.ready) {
+        transition.ready
+          .then(() => {
+            document.documentElement.animate(
+              { clipPath },
+              {
+                duration: 400,
+                easing: 'ease-in-out',
+                fill: 'forwards',
+                pseudoElement: '::view-transition-new(root)',
+              }
+            );
+          })
+          .catch(() => {});
+      }
+
+      if (transition?.finished) {
+        transition.finished.finally(cleanup).catch(cleanup);
+      } else {
+        cleanup();
+      }
+    } catch (err) {
       applyTheme();
-    });
-
-    if (transition?.finished) {
-      transition.finished.finally(cleanup).catch(() => {});
-    } else {
       cleanup();
-    }
-
-    if (transition?.ready) {
-      transition.ready
-        .then(() => {
-          document.documentElement.animate(
-            {
-              clipPath,
-            },
-            {
-              duration: 400,
-              easing: 'ease-in-out',
-              fill: 'forwards',
-              pseudoElement: '::view-transition-new(root)',
-            }
-          );
-        })
-        .catch(() => {});
     }
   });
 
