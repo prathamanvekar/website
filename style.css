@@ -507,6 +507,16 @@ body.nerding .fold summary::after {
     top: 16px;
     right: 16px;
   }
+
+  .footnote-tooltip {
+    display: none !important;
+  }
+}
+
+@media (hover: none) {
+  .footnote-tooltip {
+    display: none !important;
+  }
 }
 
 /* Print: the site doubles as a resume. Black on white, folds open, URLs shown. */

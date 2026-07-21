@@ -197,7 +197,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // Audio (no files, no libs): instant, low-latency, consistent. The context
   // resumes on the first real gesture (autoplay policy). Off on touch/reduced-motion.
   (function initSounds() {
-    if (!matchMedia('(hover: hover)').matches || reduceMotion) return;
+  (function initSounds() {
+    if (reduceMotion) return;
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
 
@@ -269,9 +270,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const droplet = hover(() => tone({ f: 480 * j(), to: 840, dur: 0.07, gain: 0.5 }));      // links: rising water-drop blip
     const deepDrop = hover(() => tone({ f: 350 * j(), to: 520, dur: 0.06, gain: 0.4 }));     // fold titles: lower, rounder sibling of the link drop
     const microTick = hover(() => tone({ f: 1500 * j(), dur: 0.04, gain: 0.07 }));           // footnotes: near-subliminal glint
-    document.querySelectorAll('a').forEach((el) => el.addEventListener('pointerenter', droplet));
-    document.querySelectorAll('.fold summary').forEach((el) => el.addEventListener('pointerenter', deepDrop));
-    document.querySelectorAll('.note-ref:not(a)').forEach((el) => el.addEventListener('pointerenter', microTick));
+
+    const isTouchDevice = matchMedia('(hover: none)').matches;
+    const triggerEvent = isTouchDevice ? 'pointerdown' : 'pointerenter';
+
+    document.querySelectorAll('a').forEach((el) => el.addEventListener(triggerEvent, droplet, { passive: true }));
+    document.querySelectorAll('.fold summary').forEach((el) => el.addEventListener(triggerEvent, deepDrop, { passive: true }));
+    if (!isTouchDevice) {
+      document.querySelectorAll('.note-ref:not(a)').forEach((el) => el.addEventListener('pointerenter', microTick));
+    }
 
     // Folds: a smooth liquid glide — up on open (with a tiny sparkle as it
     // settles), down on close. No noise, all tone.
@@ -299,154 +306,104 @@ document.addEventListener('DOMContentLoaded', () => {
     }));
   })();
 
-  const noteRefs = document.querySelectorAll('.note-ref');
+  // Floating physics footnote tooltip (desktop hover devices only)
+  if (!matchMedia('(hover: none)').matches) {
+    const noteRefs = document.querySelectorAll('.note-ref');
+    const tooltip = document.createElement('div');
+    tooltip.className = 'footnote-tooltip';
+    document.body.appendChild(tooltip);
 
-  // Create the floating tooltip element
-  const tooltip = document.createElement('div');
-  tooltip.className = 'footnote-tooltip';
-  document.body.appendChild(tooltip);
+    let mouseX = 0;
+    let mouseY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let targetOpacity = 0;
+    let currentOpacity = 0;
+    let targetScale = 0.8;
+    let currentScale = 0.8;
+    let vx = 0;
+    let vy = 0;
 
-  let mouseX = 0;
-  let mouseY = 0;
-  let currentX = 0;
-  let currentY = 0;
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    }, { passive: true });
 
-  // Animation values for spring-like entry/exit
-  let targetOpacity = 0;
-  let currentOpacity = 0;
-  let targetScale = 0.8;
-  let currentScale = 0.8;
+    noteRefs.forEach(ref => {
+      ref.addEventListener('mouseenter', (e) => {
+        const noteText = ref.getAttribute('data-note-text');
+        if (!noteText) return;
 
-  // Velocity values for dynamic stretching and skewing
-  let vx = 0;
-  let vy = 0;
+        if (mouseX === 0 && mouseY === 0) {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          currentX = mouseX;
+          currentY = mouseY;
+        }
 
-  // On touch, the tooltip sits above the tap so the finger doesn't cover it
-  let pointerIsTouch = false;
-
-  // Track mouse coordinates
-  window.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    pointerIsTouch = false;
-  }, { passive: true });
-
-  // Touch devices have no hover: tap a footnote to show it, tap away to hide
-  if (matchMedia('(hover: none)').matches) {
-    document.addEventListener('pointerdown', (e) => {
-      const ref = e.target.closest('.note-ref');
-      const noteText = ref && ref.getAttribute('data-note-text');
-      if (noteText) {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        currentX = mouseX;
-        currentY = mouseY;
-        pointerIsTouch = true;
         tooltip.innerHTML = noteText;
         targetOpacity = 1;
         targetScale = 1;
-      } else {
+      });
+
+      ref.addEventListener('mouseleave', () => {
         targetOpacity = 0;
         targetScale = 0.8;
-      }
-    });
-  }
-
-  // Event listeners for triggers
-  noteRefs.forEach(ref => {
-    ref.addEventListener('mouseenter', (e) => {
-      const noteText = ref.getAttribute('data-note-text');
-      if (!noteText) return;
-
-      if (mouseX === 0 && mouseY === 0) {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        currentX = mouseX;
-        currentY = mouseY;
-      }
-
-      tooltip.innerHTML = noteText;
-      targetOpacity = 1;
-      targetScale = 1;
+      });
     });
 
-    ref.addEventListener('mouseleave', () => {
-      targetOpacity = 0;
-      targetScale = 0.8;
-    });
-  });
+    function update() {
+      const dx = mouseX - currentX;
+      const dy = mouseY - currentY;
 
-  // Animation Loop running at screen refresh rate
-  function update() {
-    // Lerp positions (imitating the spring lag)
-    const dx = mouseX - currentX;
-    const dy = mouseY - currentY;
+      vx = dx * 0.15;
+      vy = dy * 0.15;
 
-    // Calculate instantaneous velocity
-    vx = dx * 0.15;
-    vy = dy * 0.15;
+      currentX += dx * 0.15;
+      currentY += dy * 0.15;
 
-    currentX += dx * 0.15;
-    currentY += dy * 0.15;
+      currentOpacity += (targetOpacity - currentOpacity) * 0.15;
+      currentScale += (targetScale - currentScale) * 0.15;
 
-    // Lerp opacity and entry scale
-    currentOpacity += (targetOpacity - currentOpacity) * 0.15;
-    currentScale += (targetScale - currentScale) * 0.15;
-
-    // Hide DOM completely when invisible to avoid viewport overflow issues
-    if (currentOpacity < 0.01) {
-      tooltip.style.display = 'none';
-    } else {
-      tooltip.style.display = 'block';
-    }
-
-    if (currentOpacity >= 0.01) {
-      // Map velocities to physical warp (clamped to stay subtle and cohesive)
-      const vXClamped = Math.max(-20, Math.min(20, vx * 1.5));
-      const vYClamped = Math.max(-20, Math.min(20, vy * 1.5));
-
-      // Stretch along moving axis, squash along perpendicular axis
-      const scaleX = 1 + (vXClamped / 150);
-      const scaleY = 1 - (vYClamped / 150);
-
-      // Skew matching direction vector
-      const skewX = vXClamped * 0.25;
-      const skewY = vYClamped * 0.25;
-
-      // Apply offset (equivalent to ml-4 mt-4 in Tailwind: 16px right & down)
-      const posX = currentX + 16;
-      const posY = currentY + 16;
-
-      // Handle screen borders to keep tooltip inside viewport bounds
-      const tooltipRect = tooltip.getBoundingClientRect();
-      let finalX = posX;
-      let finalY = posY;
-
-      if (pointerIsTouch) {
-        // Center above the tap so the finger never covers the note
-        finalX = currentX - tooltipRect.width / 2;
-        finalY = currentY - tooltipRect.height - 18;
-        finalX = Math.max(10, Math.min(finalX, window.innerWidth - tooltipRect.width - 10));
+      if (currentOpacity < 0.01) {
+        tooltip.style.display = 'none';
       } else {
+        tooltip.style.display = 'block';
+      }
+
+      if (currentOpacity >= 0.01) {
+        const vXClamped = Math.max(-20, Math.min(20, vx * 1.5));
+        const vYClamped = Math.max(-20, Math.min(20, vy * 1.5));
+
+        const scaleX = 1 + (vXClamped / 150);
+        const scaleY = 1 - (vYClamped / 150);
+
+        const skewX = vXClamped * 0.25;
+        const skewY = vYClamped * 0.25;
+
+        const posX = currentX + 16;
+        const posY = currentY + 16;
+
+        const tooltipRect = tooltip.getBoundingClientRect();
+        let finalX = posX;
+        let finalY = posY;
+
         if (posX + tooltipRect.width > window.innerWidth - 10) {
-          // Shift left if overflowing right side
           finalX = mouseX - tooltipRect.width - 16;
         }
         if (posY + tooltipRect.height > window.innerHeight - 10) {
-          // Shift up if overflowing bottom
           finalY = mouseY - tooltipRect.height - 16;
         }
+
+        tooltip.style.left = `${finalX}px`;
+        tooltip.style.top = `${finalY}px`;
+        tooltip.style.opacity = currentOpacity;
+        tooltip.style.transform = `scale(${currentScale * scaleX}, ${currentScale * scaleY}) skew(${skewX}deg, ${skewY}deg)`;
       }
 
-      tooltip.style.left = `${finalX}px`;
-      tooltip.style.top = `${finalY}px`;
-      tooltip.style.opacity = currentOpacity;
-      tooltip.style.transform = `scale(${currentScale * scaleX}, ${currentScale * scaleY}) skew(${skewX}deg, ${skewY}deg)`;
+      requestAnimationFrame(update);
     }
 
     requestAnimationFrame(update);
   }
-
-  // Start loop
-  requestAnimationFrame(update);
 });
