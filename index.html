@@ -77,7 +77,7 @@
       if (t) document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <button class="theme-toggle" aria-label="Toggle light/dark theme">
+  <button class="theme-toggle" aria-label="Toggle light/dark theme" data-cuelume-toggle="droplet">
     <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
       <path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
     </svg>
@@ -256,6 +256,11 @@
       <p class="colophon">what would himmel do?</p>
     </footer>
   </div>
+  <!-- cuelume (vendored, MIT): plays the "sparkle" cue on the theme toggle -->
+  <script src="cuelume.js"></script>
+  <script>
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) window.cuelume.bind();
+  </script>
   <script src="app.js"></script>
 </body>
 

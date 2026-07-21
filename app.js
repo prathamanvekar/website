@@ -294,10 +294,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }))
     );
 
-    toggle.addEventListener('click', action(() => {
-      tone({ f: 990 * j(), dur: 0.06, gain: 0.2 });
-      tone({ f: 1480 * j(), dur: 0.08, gain: 0.14, delay: 0.045 });
-    }));
+    // Theme toggle click sound is handled by cuelume ("sparkle"), wired in index.html
 
     const ec = document.querySelector('.email-copy');
     if (ec) ec.addEventListener('click', action(() => {
