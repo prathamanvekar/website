@@ -298,50 +298,13 @@ a:focus-visible,
 }
 
 .footer-wave {
-  position: relative;
   height: 4px;
   margin-bottom: 20px;
   opacity: 0.5;
   background-image: var(--squiggle);
   background-size: 12px 4px;
   background-repeat: repeat-x;
-  clip-path: inset(0 100% 0 0);
-}
-
-.footer.drawn .footer-wave {
-  clip-path: inset(0 0 0 0);
-  transition: clip-path 1.2s cubic-bezier(0.65, 0, 0.35, 1);
-}
-
-.pen {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 5px;
-  height: 5px;
-  margin: -2.5px 0 0 -2.5px;
-  border-radius: 50%;
-  background-color: var(--fg);
-  opacity: 0;
-}
-
-.footer.drawn .pen {
-  left: 100%;
-  transition: left 1.2s cubic-bezier(0.65, 0, 0.35, 1);
-  animation: pen-lift 1.2s ease forwards;
-}
-
-@keyframes pen-lift {
-  0% {
-    opacity: 0;
-  }
-  12%,
-  82% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
+  animation: squiggle 0.8s linear infinite;
 }
 
 /* Theme toggle: a live squiggle, top-right like a signature on a canvas.

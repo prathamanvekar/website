@@ -111,20 +111,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Footer signing-off wave scroll-draw observer
-  const footer = document.querySelector('.footer');
-  if (footer) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          footer.classList.add('drawn');
-          observer.unobserve(footer);
-        }
-      });
-    }, { threshold: 0.2 });
-    observer.observe(footer);
-  }
-
   // The toggle's squiggle: a wavy circle (dark) that morphs into a wavy line
   // (light). Both keep undulating; morph eases between the two shapes.
   const togglePath = toggle.querySelector('path');
