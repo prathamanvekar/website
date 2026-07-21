@@ -1,11 +1,14 @@
 document.addEventListener('DOMContentLoaded', () => {
+  // Device & accessibility capabilities check
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isMobileOrTablet = window.innerWidth <= 1024 ||
                            matchMedia('(hover: none)').matches ||
                            'ontouchstart' in window ||
                            navigator.maxTouchPoints > 0;
 
-  // Wrap each character of <h1> in a span with --i CSS variable for wave animation
+  // 1. TYPOGRAPHY WAVE EFFECT
+  // Procedurally wrap each character of <h1> in a span with a custom --i CSS 
+  // delay variable to feed the letter-wave keyframes animation.
   const h1 = document.querySelector('h1');
   if (h1 && !h1.querySelector('span')) {
     const text = h1.textContent;
@@ -18,7 +21,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Theme toggle: flips data-theme on <html>, persists choice
+  // 2. THEME ENGINE & VIEW TRANSITIONS
+  // Handles seamless theme switching with circular clip-path reveals using
+  // Chrome's View Transitions API. Includes a strict double-click guard and
+  // try-catch error boundary to protect the browser render thread.
   const toggle = document.querySelector('.theme-toggle');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   const syncThemeColor = () => {
@@ -27,6 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
     themeMeta.setAttribute('content', light ? '#faf8f4' : '#121212');
   };
   syncThemeColor();
+  
   let isThemeTransitioning = false;
   toggle.addEventListener('click', () => {
     if (isThemeTransitioning) return;
@@ -115,8 +122,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // The toggle's squiggle: a wavy circle (dark) that morphs into a wavy line
-  // (light). Both keep undulating; morph eases between the two shapes.
+  // 3. PROCEDURAL SVG SHAPE MORPHING
+  // Generates and undulating path procedurally using sin/cos functions.
+  // Morphs fluidly between a wavy circle (dark mode) and a wavy line (light mode).
   const togglePath = toggle.querySelector('path');
   let morph =
     document.documentElement.getAttribute('data-theme') === 'light' ? 0 : 1;
@@ -135,15 +143,16 @@ document.addEventListener('DOMContentLoaded', () => {
     let d = '';
     for (let k = 0; k <= N; k++) {
       const u = k / N;
-      // Wavy horizontal line
+      // Wavy line coordinates (Light Theme)
       const lx = 3 + u * 26;
       const ly = 16 + Math.sin(u * Math.PI * 4 + phase) * 2.2;
-      // Wavy circle (6 full ripples so the loop closes seamlessly)
+      // Wavy circle coordinates (Dark Theme)
       const a = u * Math.PI * 2;
       const r = 10 + Math.sin(a * 6 + phase) * 1.6;
       const cx = 16 + Math.cos(a) * r;
       const cy = 16 + Math.sin(a) * r;
-      // Ease the morph parameter for a fluid shape change
+      
+      // Interpolate coordinates based on morph state using a smooth cubic ease
       const t = morph * morph * (3 - 2 * morph);
       const x = lx + (cx - lx) * t;
       const y = ly + (cy - ly) * t;
@@ -154,7 +163,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   requestAnimationFrame(drawToggle);
 
-  // Easter egg: typing "nerd" makes every squiggle swim for 2s
+  // 4. EASTER EGG SQUIGGLE SWIM
+  // Typing "nerd" triggers full site squiggle animation for 2 seconds.
   let keyBuf = '';
   window.addEventListener('keydown', (e) => {
     if (e.key.length !== 1) return;
@@ -181,7 +191,7 @@ document.addEventListener('DOMContentLoaded', () => {
       : 'Prathamesh Anvekar · Backend & AI Developer';
   });
 
-  // Email: click copies the address and whispers "copied" instead of opening mail
+  // Copy email to clipboard on click with a brief status indicator change
   const emailLink = document.querySelector('.email-copy');
   if (emailLink && navigator.clipboard) {
     emailLink.addEventListener('click', (e) => {
@@ -195,11 +205,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-
-  // UI sound palette: small synthesized voices, one per element family, so the
-  // site has an audible texture instead of a single repeated tick. All Web
-  // Audio (no files, no libs): instant, low-latency, consistent. The context
-  // resumes on the first real gesture (autoplay policy). Off on touch/reduced-motion.
+  // 5. SYNTHESIZED WEB AUDIO PALETTE
+  // Web Audio sound engine playing low-latency procedural synthesized tones.
+  // Avoids downloading audio files, has zero latency, and unlocks on first interaction.
   (function initSounds() {
     if (reduceMotion) return;
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -216,6 +224,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return ctx;
     }
 
+    // Unlocks AudioContext on first real user interaction to satisfy autoplay policies
     const unlockEvents = ['pointermove', 'pointerdown', 'keydown', 'touchstart', 'scroll'];
     function unlock() {
       const c = getContext();
@@ -235,7 +244,7 @@ document.addEventListener('DOMContentLoaded', () => {
       window.addEventListener(ev, unlock, { passive: true })
     );
 
-    // One soft partial: sine/triangle with a pitch glide and fast decay
+    // Procedural synthesizer glide
     function tone({ f = 600, to = f, dur = 0.09, gain = 0.5, type = 'sine', delay = 0 }) {
       const c = getContext();
       if (!c || c.state !== 'running') return;
@@ -277,10 +286,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const action = (fn) => triggerSound(fn, false);
     const j = () => 0.97 + Math.random() * 0.06;
 
-    // The palette: one watery/glassy family, all soft sines
-    const droplet = hover(() => tone({ f: 480 * j(), to: 840, dur: 0.07, gain: 0.5 }));      // links: rising water-drop blip
-    const deepDrop = hover(() => tone({ f: 350 * j(), to: 520, dur: 0.06, gain: 0.4 }));     // fold titles: lower, rounder sibling of the link drop
-    const microTick = hover(() => tone({ f: 1500 * j(), dur: 0.04, gain: 0.07 }));           // footnotes: near-subliminal glint
+    // Palette bindings
+    const droplet = hover(() => tone({ f: 480 * j(), to: 840, dur: 0.07, gain: 0.5 }));      // links: water-drop blip
+    const deepDrop = hover(() => tone({ f: 350 * j(), to: 520, dur: 0.06, gain: 0.4 }));     // fold titles: low round drop
+    const microTick = hover(() => tone({ f: 1500 * j(), dur: 0.04, gain: 0.07 }));           // footnotes: subliminal glint
 
     const triggerEvent = isMobileOrTablet ? 'pointerdown' : 'pointerenter';
 
@@ -290,8 +299,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('.note-ref:not(a)').forEach((el) => el.addEventListener('pointerenter', microTick));
     }
 
-    // Folds: a smooth liquid glide — up on open (with a tiny sparkle as it
-    // settles), down on close. No noise, all tone.
+    // Fold open/close toggle sound glide
     document.querySelectorAll('.fold').forEach((f) =>
       f.addEventListener('toggle', action(() => {
         if (f.open) {
@@ -303,20 +311,22 @@ document.addEventListener('DOMContentLoaded', () => {
       }))
     );
 
-    // Theme toggle click: the old hover shimmer, promoted — a tiny two-note sparkle
+    // Theme toggle click sparkle
     toggle.addEventListener('click', action(() => {
       tone({ f: 990 * j(), dur: 0.06, gain: 0.2 });
       tone({ f: 1480 * j(), dur: 0.08, gain: 0.14, delay: 0.045 });
     }));
 
-    // Email copy: the glass ping, promoted to a confirmation
+    // Email copy glass ping
     const ec = document.querySelector('.email-copy');
     if (ec) ec.addEventListener('click', action(() => {
       tone({ f: 1250, to: 1180, dur: 0.14, gain: 0.3 });
     }));
   })();
 
-  // Floating physics footnote tooltip (desktop hover devices only)
+  // 6. PHYSICS SPRING LERP FOOTNOTE TOOLTIPS
+  // Tooltip position flows with inertia using a linear spring-damper equation (Lerp).
+  // Includes dynamic scale/skew warping based on instant movement velocity.
   if (!isMobileOrTablet) {
     const noteRefs = document.querySelectorAll('.note-ref');
     const tooltip = document.createElement('div');
@@ -362,7 +372,9 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
+    // Inertial physics loop running at screen refresh rate (60-144Hz)
     function update() {
+      // Lerp delta difference (damping spring factor)
       const dx = mouseX - currentX;
       const dy = mouseY - currentY;
 
@@ -382,12 +394,15 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       if (currentOpacity >= 0.01) {
+        // Map instant velocities to physical warp (clamped to stay subtle)
         const vXClamped = Math.max(-20, Math.min(20, vx * 1.5));
         const vYClamped = Math.max(-20, Math.min(20, vy * 1.5));
 
+        // Stretch along moving axis, squash perpendicular
         const scaleX = 1 + (vXClamped / 150);
         const scaleY = 1 - (vYClamped / 150);
 
+        // Skew matching direction vector
         const skewX = vXClamped * 0.25;
         const skewY = vYClamped * 0.25;
 
@@ -398,6 +413,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let finalX = posX;
         let finalY = posY;
 
+        // Keep inside viewport bounds
         if (posX + tooltipRect.width > window.innerWidth - 10) {
           finalX = mouseX - tooltipRect.width - 16;
         }
